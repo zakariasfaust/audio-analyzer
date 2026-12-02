@@ -388,6 +388,13 @@ process.on('uncaughtException', (err) => {
   process.exit(1);
 });
 
+// Railway stops the container with SIGTERM whenever the app sleeps or is replaced.
+// In the container node is PID 1 (the Dockerfile starts it directly, not via npm),
+// and PID 1 gets no default signal handling: without this line SIGTERM is ignored
+// and the container hangs until it is SIGKILLed (verified: 10 s, exit 137). Exit at
+// once - the same thing that happened when npm forwarded the signal.
+process.on('SIGTERM', () => process.exit(0));
+
 const server = app.listen(PORT, HOST, async () => {
   // server.address().port, not the PORT constant: with PORT=0 (ask the OS for a
   // free ephemeral port - what test/index.test.js does, to never collide with

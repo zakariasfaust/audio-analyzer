@@ -41,4 +41,8 @@ EXPOSE 8877
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 CMD ["node", "server/healthcheck.js"]
 
 # Appen startar ffmpeg mot URL:er den fått utifrån. Kör inte det som root.
-CMD ["npm", "start"]
+# node direkt, inte `npm start`: Railway stoppar containern med SIGTERM varje gång
+# appen somnar eller ersätts, och npm skrev då "npm error signal SIGTERM" i loggen
+# vid varje helt normalt stopp. Att node nu är första processen i containern kräver
+# SIGTERM-hanteraren i server/index.js - annars ignoreras signalen.
+CMD ["node", "server/index.js"]

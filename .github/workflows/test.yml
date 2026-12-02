@@ -1,4 +1,7 @@
-# Runs the test suite on every push and pull request. Node 22 - the floor set by
+# Runs the test suite on pushes to master and on every pull request. The explicit
+# `branches: [master]` is what Railway looks for before it offers "Wait for CI"
+# (deploy only after this workflow passed). It also stops each PR from being tested
+# twice (once for the push to its branch, once for the PR). Node 22 - the floor set by
 # package.json's "engines" field, not the Node 24 the Docker image ships - so a
 # regression against the documented minimum is caught here rather than only in
 # production. Nothing in `npm test` (including test/index.test.js, which spawns
@@ -8,6 +11,7 @@ name: Test
 
 on:
   push:
+    branches: [master]
   pull_request:
 
 jobs:
