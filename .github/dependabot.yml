@@ -7,11 +7,16 @@ version: 2
 updates:
   # npm packages. Minor and patch bumps land together in one PR so a quiet week is one
   # PR, not five; a major bump still gets its own, since that is a decision to make
-  # (express 4 -> 5 is not a drop-in change), not a routine merge.
+  # (express 4 -> 5 is not a drop-in change), not a routine merge. undici majors are
+  # ignored for the same reason as Node majors below: Dependabot kept proposing 7.x and
+  # never the security patches for the 6.x we run (6.29.2 was missed that way).
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      - dependency-name: undici
+        update-types: [version-update:semver-major]
     groups:
       minor-and-patch:
         update-types: [minor, patch]

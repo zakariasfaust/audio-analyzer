@@ -58,7 +58,10 @@ before(async () => {
     child.stdout.on('data', onData);
     child.once('error', reject);
     child.once('exit', (code) => reject(new Error(`server exited early (code ${code}): ${buffered}`)));
-    setTimeout(() => reject(new Error('server did not start within 5s: ' + buffered)), 5000).unref();
+    // Generous on purpose: a start takes 1-2 s, but on a loaded machine it can pass 5 s,
+    // and then every test in this file failed for no real reason. A server that crashes
+    // is still reported at once, by the 'exit' handler above.
+    setTimeout(() => reject(new Error('server did not start within 30s: ' + buffered)), 30000).unref();
   });
 });
 
