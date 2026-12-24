@@ -22,7 +22,7 @@
     "express-rate-limit": "^8.7.4",
     "fast-xml-parser": "^5.12.1",
     "geoip-lite": "^2.0.3",
-    "helmet": "^8.3.0",
+    "helmet": "^9.0.0",
     "ipaddr.js": "^2.5.0",
     "undici": "^6.28.0"
   },
